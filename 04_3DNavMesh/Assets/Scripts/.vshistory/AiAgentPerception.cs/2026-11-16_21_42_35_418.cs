@@ -1,0 +1,62 @@
+using UnityEngine;
+
+public class AiAgentPerception : MonoBehaviour
+{
+    [SerializeField]
+    private GameObject target = null;
+    [SerializeField]
+    private float viewDistance = 30.0f;
+    [SerializeField]
+    private float scanRate = 0.25f;
+
+    private Vector3 lastSeenPosition = Vector3.zero;
+    private float nextScanTime = 0.0f;
+
+    private bool canSeeTarget = false;
+
+    // Update is called once per frame
+    void Update()
+    {
+        if (target != null)
+        {
+            nextScanTime += Time.deltaTime;
+            if (nextScanTime > scanRate)
+            {
+                canSeeTarget = false;
+                nextScanTime = 0.0f;
+                Vector3 startPosition = transform.position;
+                Vector3 targetPosition = target.transform.position;
+                startPosition.y += 1.0f;
+                Vector3 dir = Vector3.Normalize(targetPosition - startPosition);
+                startPosition += dir * 1.0f;
+                RaycastHit hitInfo;
+                if (Physics.Raycast(transform.position, dir, out hitInfo, viewDistance))
+                {
+                    if (hitInfo.collider != null && hitInfo.collider.gameObject == target)
+                    {
+                        canSeeTarget = true;
+                        Debug.DrawLine(transform.position, hitInfo.point, Color.green, 1.0f);
+                    }
+                    else
+                    {
+                        Debug.DrawLine(transform.position, hitInfo.point, Color.red, 1.0f);
+                    }
+                }
+                else
+                {
+                    Debug.DrawLine(transform.position, transform.position + dir * viewDistance, Color.red, 1.0f);
+                }
+            }
+        }
+    }
+
+    public bool CanSeeTarget()
+    {
+        return canSeeTarget;
+    }
+
+    public Vector3 GetTargetPosition()
+    {
+        return target.transform.position;
+    }
+}

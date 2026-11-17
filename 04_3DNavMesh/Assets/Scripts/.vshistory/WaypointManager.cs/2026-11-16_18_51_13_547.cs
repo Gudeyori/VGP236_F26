@@ -1,0 +1,25 @@
+using NUnit.Framework;
+using UnityEngine;
+using System.Collections.Generic;
+using System.Linq;
+
+public class WaypointManager : MonoBehaviour
+{
+    [SerializeField]
+    private List<Waypoint> waypoints = new List<Waypoint>();
+    private static WaypointManager instance = null;
+    public static WaypointManager Instance { get { return instance; } }
+
+    private void Awake()
+    {
+        instance = this;
+        if (waypoints.Count == 0)
+        {
+            waypoints = transform.GetComponentInChildren<Waypoint>().ToList();
+        }
+        else
+        {
+            Destroy(gameObject);
+        }
+    }
+}
