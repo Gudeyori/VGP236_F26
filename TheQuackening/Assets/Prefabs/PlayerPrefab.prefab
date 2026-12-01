@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 3772544166576234028}
   - component: {fileID: 857687232687914698}
   - component: {fileID: 1360079976785365761}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: PlayerPrefab
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -57,12 +57,12 @@ Rigidbody:
   m_ExcludeLayers:
     serializedVersion: 2
     m_Bits: 0
-  m_ImplicitCom: 1
+  m_ImplicitCom: 0
   m_ImplicitTensor: 1
   m_UseGravity: 1
   m_IsKinematic: 0
   m_Interpolate: 0
-  m_Constraints: 0
+  m_Constraints: 112
   m_CollisionDetection: 0
 --- !u!136 &857687232687914698
 CapsuleCollider:
@@ -83,10 +83,10 @@ CapsuleCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 2
-  m_Radius: 0.5
-  m_Height: 1
+  m_Radius: 4
+  m_Height: 31
   m_Direction: 1
-  m_Center: {x: 0, y: 0, z: 0}
+  m_Center: {x: 0, y: 0.5, z: 0.5}
 --- !u!114 &1360079976785365761
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -99,12 +99,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2f1366a41865f144da163ef263d959c8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerController
-  moveSpeed: 10
-  turnSpeed: 1
+  moveSpeed: 100
+  turnSpeed: 50
   aimSpeed: 0.5
   jumpSpeed: 10
   groundCheck: {fileID: 9065942467907663594}
-  animator: {fileID: 0}
   cameraTarget: {fileID: 5038366773691168157}
   invertY: 0
   maxPitchAngle: 70
@@ -120,7 +119,7 @@ GameObject:
   - component: {fileID: 3594182840362963772}
   - component: {fileID: 9065942467907663594}
   - component: {fileID: 1786129736281280990}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: GroundCheck
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -184,7 +183,8 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 5038366773691168157}
-  m_Layer: 0
+  - component: {fileID: 6013634050602963803}
+  m_Layer: 6
   m_Name: CameraTarget
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -206,6 +206,21 @@ Transform:
   m_Children: []
   m_Father: {fileID: 3510363442629885613}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &6013634050602963803
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6436245709067219153}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d0e57c82b2feee644912c87fd6d047c1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: '::'
+  maxAngle: 25
+  minAngle: -25
+  rotationSpeed: 10
 --- !u!1001 &2374648230564572438
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -228,11 +243,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 2a1e76def2ebc8e4ca218711bebc84ad, type: 3}
       propertyPath: m_LocalRotation.w
-      value: 0.7071068
+      value: -0.7071068
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 2a1e76def2ebc8e4ca218711bebc84ad, type: 3}
       propertyPath: m_LocalRotation.x
-      value: -0.7071068
+      value: 0.7071068
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 2a1e76def2ebc8e4ca218711bebc84ad, type: 3}
       propertyPath: m_LocalRotation.y
@@ -244,7 +259,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 2a1e76def2ebc8e4ca218711bebc84ad, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
+      value: 270
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 2a1e76def2ebc8e4ca218711bebc84ad, type: 3}
       propertyPath: m_LocalEulerAnglesHint.y
@@ -254,9 +269,25 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -6494944584485379815, guid: 2a1e76def2ebc8e4ca218711bebc84ad, type: 3}
+      propertyPath: m_Layer
+      value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: -5249623435912742461, guid: 2a1e76def2ebc8e4ca218711bebc84ad, type: 3}
+      propertyPath: m_Layer
+      value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: -4757399678191354880, guid: 2a1e76def2ebc8e4ca218711bebc84ad, type: 3}
+      propertyPath: m_Layer
+      value: 6
+      objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: 2a1e76def2ebc8e4ca218711bebc84ad, type: 3}
       propertyPath: m_Name
       value: c_bread_baguette
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 2a1e76def2ebc8e4ca218711bebc84ad, type: 3}
+      propertyPath: m_Layer
+      value: 6
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

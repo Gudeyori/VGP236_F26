@@ -14,11 +14,11 @@ public class PlayerController : MonoBehaviour
     private float jumpSpeed = 10.0f;
     [SerializeField]
     private GroundCheck groundCheck = null;
-    [SerializeField]
-    private Animator animator = null;
+   // [SerializeField]
+   // private Animator animator = null;
 
-    [SerializeField]
-    private Transform cameraTarget = null;
+    //[SerializeField]
+    //private Transform cameraTarget = null;
     [SerializeField]
     private bool invertY = false;
     [SerializeField]
@@ -123,11 +123,11 @@ public class PlayerController : MonoBehaviour
             jumpInput.Disable();
         }
 
-        animator.SetFloat("Speed", move.magnitude);
-        animator.SetFloat("FwdSpeed", move.y);
-        animator.SetFloat("SideSpeed", move.x);
-        animator.SetBool("IsJumping", isJumping);
-        animator.SetBool("IsFalling", isFalling);
+        //animator?.SetFloat("Speed", move.magnitude);
+        //animator?.SetFloat("FwdSpeed", move.y);
+        //animator?.SetFloat("SideSpeed", move.x);
+        //animator?.SetBool("IsJumping", isJumping);
+        //animator?.SetBool("IsFalling", isFalling);
 
     }
 
@@ -144,10 +144,10 @@ public class PlayerController : MonoBehaviour
         }
     }
 
-    private void LateUpdate()
-    {
-        cameraTarget.localRotation = Quaternion.Euler(pitchRotation, 0.0f, 0.0f);
-    }
+    //private void LateUpdate()
+    //{
+    //    cameraTarget.localRotation = Quaternion.Euler(pitchRotation, 0.0f, 0.0f);
+    //}
 
     private void OnJump(InputAction.CallbackContext context)
     {
@@ -191,8 +191,8 @@ public class PlayerController : MonoBehaviour
         }
     }
 
-    private void OnDrawGizmos()
-    {
-        Gizmos.DrawSphere(cameraTarget.position, 1);
-    }
+    //private void OnDrawGizmos()
+    //{
+    //    Gizmos.DrawSphere(cameraTarget.position, 1);
+    //}
 }

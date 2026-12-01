@@ -1,0 +1,31 @@
+using UnityEngine;
+using UnityEngine.InputSystem;
+
+public class LookVertical : MonoBehaviour
+{
+    [SerializeField]
+    private float maxAngle = 25.0f;
+
+    [SerializeField]
+    private float minAngle = -25.0f;
+
+    [SerializeField]
+    private float rotationSpeed = 10.0f;
+
+    private PlayerInput playerInput = null;
+    private InputAction lookInput = null;
+
+    private void Awake()
+    {
+        playerInput = new PlayerInput();
+        lookInput = playerInput.Player.Look;
+    }
+
+    // Update is called once per frame
+    void Update()
+    {
+        Vector2 look = lookInput.ReadValue<Vector2>();
+
+        transform.Rotate(Vector3.left * look.y * rotationSpeed * Time.deltaTime);
+    }
+}
