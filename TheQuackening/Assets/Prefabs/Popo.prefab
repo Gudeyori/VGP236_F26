@@ -165,8 +165,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AiAgentPerception
   target: {fileID: 0}
-  viewDistance: 100
+  viewDistance: 50
   scanRate: 0.25
+  canAlwaysSee: 0
 --- !u!1001 &9184734995090154999
 PrefabInstance:
   m_ObjectHideFlags: 0
