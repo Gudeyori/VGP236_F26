@@ -127,6 +127,7 @@ public class AiAgentBehavior : MonoBehaviour
     private void StartSeekState()
     {
         seekData.targetPosition = aiPerception.GetTargetPosition();
+        Debug.Log(seekData.targetPosition);
         seekData.searchTime = seekData.maxSearchTime;
         aiAgent.SetDestination(seekData.targetPosition);
         state = BehaviorState.Seek;

@@ -1,52 +1,27 @@
 using UnityEngine;
-using UnityEngine.InputSystem;
 
 public class LookVertical : MonoBehaviour
 {
-    [SerializeField]
-    private float maxAngle = 25.0f;
+    [SerializeField] private float maxAngle = 25.0f;
+    [SerializeField] private float minAngle = -25.0f;
+    [SerializeField] private float sensitivity = 2.0f;
 
-    [SerializeField]
-    private float minAngle = -25.0f;
+    private float pitch = 0f;
 
-    [SerializeField]
-    private float rotationSpeed = 10.0f;
-
-    private PlayerInput playerInput = null;
-    private InputAction lookInput = null;
-
-    private void Awake()
+    private void Start()
     {
-        playerInput = new PlayerInput();
-        lookInput = playerInput.Player.Look;
+        // start from whatever pitch the camera has in the scene
+        pitch = transform.localEulerAngles.x;
+        if (pitch > 180f) pitch -= 360f;
     }
 
-    // Update is called once per frame
     void Update()
     {
-        // using old system because new system malfunctions
+        // mouse delta is already "per frame", so don't multiply by deltaTime
         float look = Input.GetAxis("Mouse Y");
-        float rotateAmount = rotationSpeed * look * Time.deltaTime;
+        pitch -= look * sensitivity;   // use += if you want inverted look
+        pitch = Mathf.Clamp(pitch, minAngle, maxAngle);
 
-        transform.Rotate(rotateAmount, 0, 0);
-
-
-
-        if (transform.rotation.eulerAngles.x > maxAngle || transform.rotation.eulerAngles.x < minAngle)
-        {
-            float currentX = transform.rotation.eulerAngles.x;
-            if (currentX > 180f) currentX -= 360f;
-            if (currentX < -180f) currentX += 360;
-            
-            // put restricts on how far player can look up and down
-            float newXValue = Mathf.Clamp(currentX, minAngle, maxAngle);
-
-
-
-            // cant edit x directly so use matrix math to rotate
-            Quaternion newRotation = Quaternion.Euler(new Vector3(newXValue, transform.rotation.eulerAngles.y, transform.rotation.eulerAngles.z));
-
-            transform.rotation = newRotation;
-        }
+        transform.localRotation = Quaternion.Euler(pitch, 0f, 0f);
     }
 }

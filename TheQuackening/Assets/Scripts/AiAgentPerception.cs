@@ -1,3 +1,4 @@
+using UnityEditor.PackageManager;
 using UnityEngine;
 
 public class AiAgentPerception : MonoBehaviour
@@ -14,10 +15,14 @@ public class AiAgentPerception : MonoBehaviour
 
     private bool canSeeTarget = false;
 
+    [SerializeField]
+    private bool canAlwaysSee = false;
+
     // Update is called once per frame
     void Update()
     {
-        if (target != null)
+        Debug.Log("update reached");
+        if (target != null && canAlwaysSee == false)
         {
             nextScanTime += Time.deltaTime;
             if (nextScanTime > scanRate)
@@ -34,6 +39,7 @@ public class AiAgentPerception : MonoBehaviour
                 {
                     if (hitInfo.collider != null && hitInfo.collider.gameObject == target && Vector3.Dot(dir, transform.forward) > 0.0f)
                     {
+                        // we found the target
                         canSeeTarget = true;
                         lastSeenPosition = target.transform.position;
                         Debug.DrawLine(transform.position, hitInfo.point, Color.green, 1.0f);
@@ -49,11 +55,17 @@ public class AiAgentPerception : MonoBehaviour
                 }
             }
         }
+        else if (target != null && canAlwaysSee == true)
+        {
+            Debug.Log("else if reached!");
+            // chase! forever! GET THAT BREAD!
+            lastSeenPosition = target.transform.position;
+        }
     }
 
     public bool CanSeeTarget()
     {
-        return canSeeTarget;
+        return canSeeTarget || canAlwaysSee;
     }
 
     public Vector3 GetTargetPosition()

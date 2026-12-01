@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 3724455761492907508}
   - component: {fileID: 3679705945697267858}
   - component: {fileID: 515887092191700791}
-  m_Layer: 8
+  m_Layer: 10
   m_Name: killVolume
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -116,24 +116,94 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -8509993291749608996, guid: 8b47455ab30095746ad676557695640b, type: 3}
+      propertyPath: m_Layer
+      value: 10
+      objectReference: {fileID: 0}
+    - target: {fileID: -6375586380774420200, guid: 8b47455ab30095746ad676557695640b, type: 3}
+      propertyPath: m_Layer
+      value: 10
+      objectReference: {fileID: 0}
+    - target: {fileID: -3901685713954194132, guid: 8b47455ab30095746ad676557695640b, type: 3}
+      propertyPath: m_Layer
+      value: 10
+      objectReference: {fileID: 0}
+    - target: {fileID: -2893382864566030259, guid: 8b47455ab30095746ad676557695640b, type: 3}
+      propertyPath: m_Layer
+      value: 10
+      objectReference: {fileID: 0}
+    - target: {fileID: 233221437618871245, guid: 8b47455ab30095746ad676557695640b, type: 3}
+      propertyPath: m_Layer
+      value: 10
+      objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: 8b47455ab30095746ad676557695640b, type: 3}
       propertyPath: m_Name
       value: toonduck_yellow
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 8b47455ab30095746ad676557695640b, type: 3}
+      propertyPath: m_Layer
+      value: 10
       objectReference: {fileID: 0}
     - target: {fileID: 1103613329338141904, guid: 8b47455ab30095746ad676557695640b, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
       objectReference: {fileID: 2100000, guid: d7875bc3120a53a43adb232cb1490324, type: 2}
+    - target: {fileID: 2431907744938746374, guid: 8b47455ab30095746ad676557695640b, type: 3}
+      propertyPath: m_Layer
+      value: 10
+      objectReference: {fileID: 0}
+    - target: {fileID: 3320382665080145452, guid: 8b47455ab30095746ad676557695640b, type: 3}
+      propertyPath: m_Layer
+      value: 10
+      objectReference: {fileID: 0}
+    - target: {fileID: 7800295178878739661, guid: 8b47455ab30095746ad676557695640b, type: 3}
+      propertyPath: m_Layer
+      value: 10
+      objectReference: {fileID: 0}
+    - target: {fileID: 7918604575653424543, guid: 8b47455ab30095746ad676557695640b, type: 3}
+      propertyPath: m_Layer
+      value: 10
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects:
     - targetCorrespondingSourceObject: {fileID: -8679921383154817045, guid: 8b47455ab30095746ad676557695640b, type: 3}
       insertIndex: -1
       addedObject: {fileID: 3724455761492907508}
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 8b47455ab30095746ad676557695640b, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 217700615872602498}
   m_SourcePrefab: {fileID: 100100000, guid: 8b47455ab30095746ad676557695640b, type: 3}
 --- !u!4 &8290186353818103991 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 8b47455ab30095746ad676557695640b, type: 3}
   m_PrefabInstance: {fileID: 8396418268031817564}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &8667028208596429325 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: 8b47455ab30095746ad676557695640b, type: 3}
+  m_PrefabInstance: {fileID: 8396418268031817564}
+  m_PrefabAsset: {fileID: 0}
+--- !u!95 &217700615872602498
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8667028208596429325}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: 527863f3dee7a124bb8ba956e9c6c048, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
